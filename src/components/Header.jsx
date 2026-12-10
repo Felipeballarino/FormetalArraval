@@ -61,7 +61,7 @@ export default function Header() {
           </a>
         </nav>
 
-        <a className="btn btn--yellow header__cta" href="#contacto">
+        <a className="btn btn--primary header__cta" href="#contacto">
           Pedir presupuesto
         </a>
 

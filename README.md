@@ -22,7 +22,9 @@ La carpeta `dist/` se puede subir tal cual a cualquier hosting estático (Netlif
 | Proyectos de "Del diseño a la planta" (pares diseño 3D / terminado) | `src/data/site.js` → `projects` |
 | Fotos de portada | `src/data/site.js` → `heroSlides` |
 | Galería de trabajos (título y categoría de cada foto) | `src/data/gallery.js` |
-| Colores y tipografías | `src/index.css` (variables en `:root`) |
+| Colores y tipografías | `src/index.css` (variables en `:root`; el grosor del texto se cambia en `--text-weight`) |
+| Logo original | `src/data/site.js` → `logoFiles` (archivos en `public/logo/`) |
+| Video de portada | `src/data/site.js` → `heroVideo` (archivo en `public/video/`) |
 
 ## Fotos
 
@@ -36,4 +38,3 @@ Cada foto se referencia por su id (nombre del archivo sin extensión). Para suma
 ## Formulario de contacto
 
 No necesita servidor: arma el mensaje y lo abre en WhatsApp o en el cliente de correo del visitante. Si más adelante quieren recibir los mensajes directo, se puede conectar a un servicio como Formspree o EmailJS en `src/components/Contact.jsx`.
-# FormetalArraval

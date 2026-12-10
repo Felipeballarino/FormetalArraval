@@ -1,19 +1,27 @@
 import { useEffect, useState } from 'react'
-import { heroSlides, img, services } from '../data/site.js'
+import { heroSlides, heroVideo, img, services } from '../data/site.js'
 
 export default function Hero() {
   const [index, setIndex] = useState(0)
 
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (heroVideo || reduced) return
     const t = setInterval(() => setIndex((i) => (i + 1) % heroSlides.length), 6000)
     return () => clearInterval(t)
-  }, [])
+  }, [reduced])
 
   return (
     <section id="inicio" className="hero">
       <div className="hero__media" aria-hidden="true">
-        {heroSlides.map((id, i) => (
+        {heroVideo ? (
+          reduced ? (
+            <img className="hero__video" src={heroVideo.poster} alt="" />
+          ) : (
+            <video className="hero__video" src={heroVideo.src} poster={heroVideo.poster} autoPlay muted loop playsInline preload="metadata" />
+          )
+        ) : heroSlides.map((id, i) => (
           <img
             key={id}
             src={img.full(id)}
@@ -35,7 +43,7 @@ export default function Hero() {
           Ingeniería, desarrollo y fabricación de equipos, estructuras y piezas a medida para la industria.
         </p>
         <div className="hero__actions">
-          <a href="#contacto" className="btn btn--yellow btn--lg">Contanos tu proyecto</a>
+          <a href="#contacto" className="btn btn--primary btn--lg">Contanos tu proyecto</a>
           <a href="#trabajos" className="btn btn--ghost btn--lg">Ver trabajos realizados</a>
         </div>
       </div>
@@ -49,7 +57,7 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-          <div className="hero__dots" role="tablist" aria-label="Fotos de portada">
+          {!heroVideo && <div className="hero__dots" role="tablist" aria-label="Fotos de portada">
             {heroSlides.map((id, i) => (
               <button
                 key={id}
@@ -60,7 +68,7 @@ export default function Hero() {
                 onClick={() => setIndex(i)}
               />
             ))}
-          </div>
+          </div>}
         </div>
       </div>
     </section>

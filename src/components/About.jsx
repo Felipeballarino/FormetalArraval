@@ -1,4 +1,7 @@
-import { img, steps } from '../data/site.js'
+import { DraftingCompass, Factory, Handshake } from 'lucide-react'
+import { img, steps, workshop } from '../data/site.js'
+
+const icons = { desarrollo: DraftingCompass, fabricacion: Factory, compromiso: Handshake }
 
 export default function About() {
   return (
@@ -23,21 +26,29 @@ export default function About() {
         </div>
 
         <figure className="about__photo">
-          <img src={img.full('568907cc')} alt="Armado de la viga de un puente grúa en el taller de Formetal" loading="lazy" />
-          <figcaption>Armado de un puente grúa en nuestro taller</figcaption>
+          <img src={img.full('taller-interior')} alt="Interior del taller de Formetal con máquinas y puente grúa" loading="lazy" />
+          <figcaption>Nuestro taller en Rosario</figcaption>
         </figure>
       </div>
 
       <div className="container">
+        <ul className="workshop" aria-label="Fotos del taller">
+          {workshop.map((w) => (
+            <li key={w.id}><img src={img.full(w.id)} alt={w.alt} loading="lazy" /></li>
+          ))}
+        </ul>
         <h3 className="h3 about__steps-title">Nuestra forma de trabajar</h3>
         <ol className="steps">
-          {steps.map((s, i) => (
+          {steps.map((s) => {
+            const Icon = icons[s.icon]
+            return (
             <li key={s.title} className="step">
-              <span className="step__num" aria-hidden="true">{i + 1}</span>
+              <span className="step__icon" aria-hidden="true"><Icon /></span>
               <h4 className="step__title">{s.title}</h4>
               <p>{s.text}</p>
             </li>
-          ))}
+            )
+          })}
         </ol>
       </div>
     </section>

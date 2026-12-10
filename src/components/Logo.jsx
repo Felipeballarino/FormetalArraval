@@ -1,4 +1,9 @@
+import { logoFiles } from '../data/site.js'
+
 export default function Logo({ light = false }) {
+  if (logoFiles) {
+    return <img className="logo-img" src={light ? logoFiles.light : logoFiles.dark} alt="Formetal, tecnología en metales" />
+  }
   return (
     <span className={`logo ${light ? 'logo--light' : ''}`}>
       <svg className="logo__mark" viewBox="0 0 48 48" aria-hidden="true">

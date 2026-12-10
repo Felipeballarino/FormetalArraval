@@ -20,7 +20,15 @@ export const nav = [
   { id: 'contacto', label: 'Contacto' },
 ]
 
+// Portada: si hay video, se muestra el video; si no, rotan las fotos de heroSlides.
+// Para usar el video de dron: copiá el MP4 a public/video/ y completá src y poster.
+export const heroVideo = { src: '/video/taller-dron.mp4', poster: '/img/full/taller-fachada.webp' }
+
 export const heroSlides = ['099bdcf2', 'a54364b4', '48b77847', '5a1b19fb', 'fd03cf6b']
+
+// Logo original: cuando esté, guardalo en public/logo/ y completá las rutas.
+// light = versión para fondos oscuros (header y footer).
+export const logoFiles = { light: '/logo/formetal-blanco.svg', dark: '/logo/formetal-color.svg' }
 
 export const services = [
   {
@@ -62,9 +70,9 @@ export const services = [
 ]
 
 export const steps = [
-  { title: 'Desarrollo', text: 'Analizamos cada necesidad y la llevamos a un diseño que se puede fabricar.' },
-  { title: 'Fabricación', text: 'Convertimos los diseños en piezas, equipos y estructuras en nuestro taller.' },
-  { title: 'Compromiso', text: 'Acompañamos cada proyecto hasta que queda funcionando en tu planta.' },
+  { icon: 'desarrollo', title: 'Desarrollo', text: 'Analizamos cada necesidad y la llevamos a un diseño que se puede fabricar.' },
+  { icon: 'fabricacion', title: 'Fabricación', text: 'Convertimos los diseños en piezas, equipos y estructuras en nuestro taller.' },
+  { icon: 'compromiso', title: 'Compromiso', text: 'Acompañamos cada proyecto hasta que queda funcionando en tu planta.' },
 ]
 
 export const projects = [
@@ -119,3 +127,10 @@ export const img = {
   full: (id) => `/img/full/${id}.webp`,
   thumb: (id) => `/img/thumb/${id}.webp`,
 }
+
+// Fotos del taller sacadas del video de dron
+export const workshop = [
+  { id: 'taller-fachada', alt: 'Fachada del taller de Formetal en H. de la Quintana 2735' },
+  { id: 'taller-ingreso', alt: 'Ingreso al taller con el portón abierto' },
+  { id: 'taller-laser', alt: 'Sector de corte láser y plegado dentro del taller' },
+]

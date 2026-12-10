@@ -65,7 +65,7 @@ export default function Contact() {
           <Field id="mensaje" label="¿Qué necesitás?" value={form.mensaje} onChange={update} error={errors.mensaje} textarea
             placeholder="Ej.: necesitamos una plataforma con escalera para acceder a una prensa, 3 m de altura." />
           <div className="form__actions">
-            <button type="submit" className="btn btn--yellow">
+            <button type="submit" className="btn btn--primary">
               <MessageCircle size={18} aria-hidden="true" /> Enviar por WhatsApp
             </button>
             <button type="button" className="btn btn--outline" onClick={() => send('email')}>
